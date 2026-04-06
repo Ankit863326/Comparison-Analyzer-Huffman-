@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compresso — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="noise"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-mark">
+      <span class="logo-bracket">[</span><span class="logo-text">COMPRESSO</span><span class="logo-bracket">]</span>
+    </div>
+    <p class="header-sub">Huffman · RLE · LZW · Image · Video — Lossless Analysis</p>
+  </div>
+  <div class="user-bar">
+    
+    
+  </div>
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- MODE SELECTOR -->
+  <div class="mode-bar" role="tablist">
+    <button class="mode-btn active" data-mode="text"  role="tab">📄 Text Compression</button>
+    <button class="mode-btn"        data-mode="image" role="tab">🖼 Image Compression</button>
+    <button class="mode-btn"        data-mode="video" role="tab">🎬 Video Compression</button>
+  </div>
+
+  <!-- TEXT PANE -->
+  <section class="card input-card mode-pane active" id="pane-text">
+    <div class="card-label">01 / Text Input — Huffman · RLE · LZW</div>
+    <div class="tab-bar">
+      <button class="tab active" data-tab="type">Type / Paste</button>
+      <button class="tab" data-tab="upload-txt">Upload .txt</button>
+    </div>
+    <div class="tab-pane active" id="tp-type">
+      <textarea id="text-input" rows="8"
+        placeholder="Paste or type text here…&#10;&#10;Try: AAABBBCCCAAABBBCCC repeating text"
+        spellcheck="false"></textarea>
+      <div class="char-count"><span id="char-count">0</span> characters</div>
+    </div>
+    <div class="tab-pane" id="tp-upload-txt">
+      <label class="file-drop-zone" id="drop-txt">
+        <input type="file" id="txt-file-input" accept=".txt" hidden/>
+        <div class="drop-icon">⬆</div>
+        <div class="drop-text">Drop a <strong>.txt</strong> file or <span class="link">browse</span></div>
+        <div class="file-name" id="txt-file-name">No file chosen</div>
+      </label>
+    </div>
+    <div class="sample-bar">
+      <span class="sample-label">Quick samples →</span>
+      <button class="sample-btn" data-sample="repetitive">Repetitive</button>
+      <button class="sample-btn" data-sample="sentence">Sentence</button>
+      <button class="sample-btn" data-sample="lorem">Lorem Ipsum</button>
+    </div>
+    <button class="analyze-btn" id="text-analyze-btn">
+      <span class="btn-text">Analyze Text Compression</span>
+      <span class="btn-arrow">→</span>
+    </button>
+    <div class="error-banner hidden" id="text-error"></div>
+  </section>
+
+  <!-- IMAGE PANE -->
+  <section class="card input-card mode-pane" id="pane-image">
+    <div class="card-label">02 / Image Compression — PNG Lossless · Pixel RLE · DEFLATE</div>
+    <div class="lossless-badge">🔒 All methods are 100% Lossless — Zero quality loss guaranteed</div>
+    <label class="file-drop-zone" id="drop-image">
+      <input type="file" id="img-file-input" accept=".png,.jpg,.jpeg,.bmp,.gif,.tiff,.webp" hidden/>
+      <div class="drop-icon">🖼</div>
+      <div class="drop-text">Drop an image or <span class="link">browse</span><br/>
+        <small>PNG · JPG · BMP · GIF · TIFF · WebP</small></div>
+      <div class="file-name" id="img-file-name">No file chosen</div>
+    </label>
+    <div class="img-preview-wrap hidden" id="img-preview-wrap">
+      <img id="img-preview" src="" alt="Preview" class="img-preview"/>
+      <div class="img-meta" id="img-meta"></div>
+    </div>
+    <button class="analyze-btn" id="img-analyze-btn">
+      <span class="btn-text">Analyze Image Compression</span>
+      <span class="btn-arrow">→</span>
+    </button>
+    <div class="error-banner hidden" id="img-error"></div>
+  </section>
+
+  <!-- VIDEO PANE -->
+  <section class="card input-card mode-pane" id="pane-video">
+    <div class="card-label">03 / Video Compression — Intra-Frame · Inter-Frame · Dictionary+RLE</div>
+    <div class="lossless-badge">🔒 Statistical lossless analysis — No data is modified or lost</div>
+    <label class="file-drop-zone" id="drop-video">
+      <input type="file" id="vid-file-input" accept=".mp4,.avi,.mkv,.mov,.wmv,.flv,.webm,.mpeg" hidden/>
+      <div class="drop-icon">🎬</div>
+      <div class="drop-text">Drop a video or <span class="link">browse</span><br/>
+        <small>MP4 · AVI · MKV · MOV · WMV · FLV · WebM</small></div>
+      <div class="file-name" id="vid-file-name">No file chosen</div>
+    </label>
+    <div class="video-info-strip hidden" id="video-info-strip"></div>
+    <button class="analyze-btn" id="vid-analyze-btn">
+      <span class="btn-text">Analyze Video Compression</span>
+      <span class="btn-arrow">→</span>
+    </button>
+    <div class="error-banner hidden" id="vid-error"></div>
+  </section>
+
+  <!-- LOADING -->
+  <div class="loading-overlay hidden" id="loading">
+    <div class="spinner-wrap">
+      <div class="spinner"></div>
+      <p class="loading-text" id="loading-text">Processing…</p>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <section class="results-section hidden" id="results-section">
+
+    <div class="summary-strip">
+      <div class="summary-item">
+        <span class="summary-val" id="sum-original">—</span>
+        <span class="summary-key" id="sum-original-label">Original Size</span>
+      </div>
+      <div class="divider"></div>
+      <div class="summary-item">
+        <span class="summary-val" id="sum-extra">—</span>
+        <span class="summary-key" id="sum-extra-label">Input Info</span>
+      </div>
+      <div class="divider"></div>
+      <div class="summary-item">
+        <span class="summary-val highlight" id="sum-winner">—</span>
+        <span class="summary-key">Best Method</span>
+      </div>
+    </div>
+
+    <div class="algo-grid" id="algo-grid"></div>
+
+    <section class="card table-card">
+      <div class="card-label" id="table-label">Comparison Table</div>
+      <div class="table-wrap">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Original (B)</th>
+              <th>Compressed (B)</th>
+              <th>Ratio</th>
+              <th>Space Saved</th>
+              <th>Time (ms)</th>
+              <th>Lossless</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-label">Compression Ratio — Bar Chart</div>
+      <div class="chart-wrap"><canvas id="ratio-chart"></canvas></div>
+      <p class="chart-note">Higher ratio = better compression. Ratio = Original ÷ Compressed size.</p>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-label">Execution Time — Bar Chart</div>
+      <div class="chart-wrap"><canvas id="time-chart"></canvas></div>
+      <p class="chart-note">Lower is faster. Time measured with <code>time.perf_counter()</code>.</p>
+    </section>
+
+    <section class="card info-card hidden" id="extra-info-card">
+      <div class="card-label" id="extra-info-label">File Details</div>
+      <div id="extra-info-body" class="info-grid"></div>
+    </section>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  Compresso — Lossless Compression Analyzer &mdash; College Mini Project &mdash; Flask · Chart.js
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

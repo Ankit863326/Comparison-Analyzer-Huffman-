@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Compresso — Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Variables ── */
+    :root {
+      --bg:      #0d0f14;
+      --surface: #13161e;
+      --border:  #252a38;
+      --text:    #e8eaf2;
+      --dim:     #7a8099;
+      --dimmer:  #2e3450;
+      --accent:  #f5a623;
+      --accent2: #e07b1a;
+      --green:   #4ade80;
+      --blue:    #60a5fa;
+      --purple:  #a78bfa;
+      --adim:    rgba(245,166,35,0.15);
+      --font-d:  'Syne', sans-serif;
+      --font-m:  'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow-x: hidden; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-m);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ══ ANIMATED BACKGROUND ══════════════════════════════════════ */
+
+    /* Scrolling grid */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(37,42,56,0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,42,56,0.8) 1px, transparent 1px);
+      background-size: 56px 56px;
+      animation: gridScroll 18s linear infinite;
+    }
+    @keyframes gridScroll {
+      from { background-position: 0 0; }
+      to   { background-position: 56px 56px; }
+    }
+
+    /* Floating glow orbs */
+    .orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(100px); pointer-events: none; z-index: 0;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(245,166,35,0.18), transparent 70%);
+      top: -150px; left: -150px;
+      animation-duration: 10s;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(96,165,250,0.14), transparent 70%);
+      bottom: -100px; right: -100px;
+      animation-duration: 13s; animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(167,139,250,0.12), transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      animation-duration: 7s; animation-delay: -2s;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(30px, -20px) scale(1.05); }
+      66%       { transform: translate(-20px, 15px) scale(0.97); }
+    }
+
+    /* Floating binary particles */
+    .particles {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      font-family: var(--font-m);
+      font-size: 0.75rem;
+      color: var(--dimmer);
+      animation: particleFall linear infinite;
+      user-select: none;
+    }
+    @keyframes particleFall {
+      from { transform: translateY(-20px); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      to   { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* ══ MAIN CONTENT ══════════════════════════════════════════════ */
+    .welcome-wrap {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 780px; width: 100%;
+    }
+
+    /* Badge */
+    .top-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--adim);
+      border: 1px solid rgba(245,166,35,0.3);
+      border-radius: 20px;
+      padding: 0.35rem 1rem;
+      font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 2rem;
+      animation: fadeDown 0.6s ease both;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* Main title */
+    .main-title {
+      font-family: var(--font-d);
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .title-bracket { color: var(--accent); }
+    .title-line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--blue) 50%, var(--purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease-in-out infinite alternate;
+    }
+    @keyframes gradientShift {
+      from { filter: hue-rotate(0deg); }
+      to   { filter: hue-rotate(30deg); }
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--dim);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+
+    /* Algorithm pills */
+    .algo-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+    .pill {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.78rem; font-family: var(--font-m);
+      color: var(--dim);
+      transition: all 0.25s ease;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(245,166,35,0.15);
+    }
+    .pill-icon { font-size: 1rem; }
+
+    /* Stats row */
+    .stats-row {
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      min-width: 120px;
+    }
+    .stat-box:hover {
+      border-color: var(--border);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .stat-num {
+      display: block;
+      font-family: var(--font-d); font-size: 2rem; font-weight: 800;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-label {
+      display: block;
+      font-size: 0.65rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--dim);
+      margin-top: 0.3rem;
+    }
+
+    /* CTA Button */
+    .cta-wrap {
+      animation: fadeUp 0.7s ease 0.5s both;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-d); font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 1rem 2.5rem;
+      border: none; border-radius: 10px;
+      cursor: pointer; text-decoration: none;
+      position: relative; overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .cta-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .cta-btn:hover::before { transform: translateX(100%); }
+    .cta-btn:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245,166,35,0.4);
+    }
+    .cta-btn:active { transform: translateY(0); }
+    .cta-arrow {
+      font-size: 1.3rem;
+      transition: transform 0.25s ease;
+    }
+    .cta-btn:hover .cta-arrow { transform: translateX(5px); }
+
+    .cta-note {
+      font-size: 0.72rem; color: var(--dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* Lossless guarantee strip */
+    .guarantee-strip {
+      margin-top: 3rem;
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.7s ease 0.6s both;
+    }
+    .guarantee-item {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.75rem; color: var(--dim);
+    }
+    .guarantee-item span:first-child { font-size: 1rem; }
+
+    /* Typing animation for subtitle highlight */
+    .typed-word {
+      color: var(--accent);
+      border-right: 2px solid var(--accent);
+      padding-right: 2px;
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { border-color: var(--accent); }
+      50%       { border-color: transparent; }
+    }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .welcome-footer {
+      position: fixed; bottom: 1.2rem;
+      font-size: 0.68rem; color: var(--dimmer);
+      letter-spacing: 0.06em; z-index: 1;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .stats-row { gap: 0.8rem; }
+      .stat-box  { padding: 1rem 1.2rem; min-width: 100px; }
+      .stat-num  { font-size: 1.5rem; }
+      .algo-pills { gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated background layers -->
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Main content -->
+  <div class="welcome-wrap">
+
+    <!-- Top badge -->
+    <div class="top-badge">
+      <div class="badge-dot"></div>
+      College Mini Project · Lossless Analysis
+    </div>
+
+    <!-- Title -->
+    <h1 class="main-title">
+      <span class="title-bracket">[</span>COM<span class="title-bracket">]</span><br/>
+      <span class="title-line2">PRESSO</span>
+    </h1>
+
+    <!-- Subtitle with typed effect -->
+    <p class="subtitle">
+      A comparative analysis tool for <span class="typed-word" id="typed"></span><br/>
+      Analyze Text · Image · Video compression side-by-side with beautiful charts.
+    </p>
+
+    <!-- Algorithm pills -->
+    <div class="algo-pills">
+      <div class="pill"><span class="pill-icon">🌲</span> Huffman Coding</div>
+      <div class="pill"><span class="pill-icon">🔁</span> Run-Length Encoding</div>
+      <div class="pill"><span class="pill-icon">📖</span> LZW Algorithm</div>
+      <div class="pill"><span class="pill-icon">🖼</span> Image Compression</div>
+      <div class="pill"><span class="pill-icon">🎬</span> Video Compression</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Text Algorithms</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Image Methods</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Video Methods</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" style="color:var(--green)">100%</span>
+        <span class="stat-label">Lossless</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <a href="/dashboard" class="cta-btn">
+        Start Analyzing
+        <span class="cta-arrow">→</span>
+      </a>
+      <span class="cta-note">No login required · Works instantly</span>
+    </div>
+
+    <!-- Guarantee strip -->
+    <div class="guarantee-strip">
+      <div class="guarantee-item"><span>🔒</span> Zero data loss</div>
+      <div class="guarantee-item"><span>⚡</span> Real-time analysis</div>
+      <div class="guarantee-item"><span>📊</span> Chart.js graphs</div>
+      <div class="guarantee-item"><span>📱</span> Mobile responsive</div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="welcome-footer">
+    Compression Algorithm Comparator &mdash; Built with Python Flask &amp; Chart.js
+  </div>
+
+  <script>
+    /* ── Floating binary particles ── */
+    const chars = ["0","1","0","1","█","▒","░","0","1","A","B","C"];
+    const container = document.getElementById("particles");
+    for (let i = 0; i < 38; i++) {
+      const el = document.createElement("div");
+      el.className = "particle";
+      el.textContent = chars[Math.floor(Math.random() * chars.length)];
+      el.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        animation-duration: ${6 + Math.random() * 14}s;
+        animation-delay: ${-Math.random() * 14}s;
+        opacity: ${0.15 + Math.random() * 0.35};
+        font-size: ${0.6 + Math.random() * 0.6}rem;
+      `;
+      container.appendChild(el);
+    }
+
+    /* ── Typed word cycling ── */
+    const words = [
+      "Huffman Coding",
+      "Run-Length Encoding",
+      "LZW Compression",
+      "Image Compression",
+      "Video Compression",
+      "Lossless Algorithms",
+    ];
+    let wordIdx = 0, charIdx = 0, deleting = false;
+    const typedEl = document.getElementById("typed");
+
+    function type() {
+      const word = words[wordIdx];
+      if (!deleting) {
+        typedEl.textContent = word.slice(0, ++charIdx);
+        if (charIdx === word.length) {
+          deleting = true;
+          setTimeout(type, 1800);
+          return;
+        }
+      } else {
+        typedEl.textContent = word.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+        }
+      }
+      setTimeout(type, deleting ? 45 : 80);
+    }
+    setTimeout(type, 800);
+
+    /* ── Auto-redirect after 30 seconds (optional) ── */
+    // Uncomment below if you want auto-redirect:
+    // setTimeout(() => window.location.href = "/dashboard", 30000);
+  </script>
+
+</body>
+</html>
